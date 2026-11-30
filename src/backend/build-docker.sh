@@ -1,6 +1,6 @@
 set -e
 
-IMAGE_NAME="adylkhanov-frontend"
+IMAGE_NAME="adylkhanov-backend"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
 
 docker build \

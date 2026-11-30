@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sandbox-backend
+  labels:
+    app: sandbox-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sandbox-backend
+  template:
+    metadata:
+      labels:
+        app: sandbox-backend
+    spec:
+      containers:
+        - name: backend
+          image: "{{ .Values.image.backend }}:{{ .Values.image.tag }}"
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: {{ .Values.ports.backend }}
+          env:
+            - name: DB_ENABLED
+              value: "true"
+            - name: DB_HOST
+              value: postgres
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: postgres
+            - name: DB_NAME
+              value: postgres
+            - name: DB_SSLMODE
+              value: disable
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sandbox-postgres-auth
+                  key: password
