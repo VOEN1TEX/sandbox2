@@ -4,6 +4,12 @@ services:
     image: "${REPOSITORY_BACKEND:?Set GHCR repository}:${IMAGE_TAG:?Set image version}"
     env_file:
       - .env
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 6
     ports:
       - "8081:8081"
     networks:
@@ -11,6 +17,7 @@ services:
     restart: unless-stopped
 
   frontend:
+    command: ["http-server", "dist", "-p", "8080", "--cors", "--proxy", "http://backend:8081"]
     # image: 153.51.112.29:8081/adylkhanovtm-frontend-docker/sandbox-frontend:latest
     image: "${REPOSITORY_FRONTEND:?Set GHCR repository}:${IMAGE_TAG:?Set image version}"
     env_file:

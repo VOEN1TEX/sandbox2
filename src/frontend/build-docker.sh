@@ -2,7 +2,7 @@ set -e
 
 IMAGE_NAME="adylkhanov-frontend"
 IMAGE_TAG="${IMAGE_TAG:-latest}"
-API_URL="${VUE_APP_API_URL:-http://localhost:8081}"
+API_URL="${VUE_APP_API_URL:-/}"
 
 docker build \
   --target runtime \
